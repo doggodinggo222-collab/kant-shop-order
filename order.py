@@ -46,9 +46,9 @@ for order in orders:
         discount = total_amount // 10
         total_amount = total_amount - discount
     print(f"{order['id']}번 주문: {total_amount}원")
+print("=== 3. 상품별 주문 수량 ===")
 counts = {}  # 예: {"키보드": 4, ...}
 # TODO 3. 상품별로 주문된 수량을 모두 더해 counts에 저장하고 출력하세요.
-
 for order in orders:
     for item, quantity in order["items"].items():
         if item not in counts:
@@ -61,6 +61,18 @@ for item in counts:
 print("=== 4. 고객별 총 주문액 ===")
 totals = {}  # 예: {"철수": 160000, ...}
 # TODO 4. 고객별로 주문 금액(할인 전)을 모두 더해 totals에 저장하고 출력하세요.
+for order in orders:
+    total_amount = 0
+    for item, quantity in order["items"].items():
+        total_amount += products[item]["price"] * quantity
+
+    name = order["name"]
+    if name not in totals:
+        totals[name] = 0
+    totals[name] += total_amount
+
+for name in totals:
+    print(f"{name}: {totals[name]}원")
 
 
 print("=== 5. 주문액 순위 ===")
