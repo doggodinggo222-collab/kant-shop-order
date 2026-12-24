@@ -8,6 +8,8 @@ products = {
     "이어폰": {"price": 50000, "stock": 4},
 }
 
+
+
 orders = [
     {"id": 1, "name": "철수", "items": {"키보드": 1, "마우스": 2}},
     {"id": 2, "name": "영희", "items": {"모니터": 1}},
@@ -16,6 +18,12 @@ orders = [
     {"id": 5, "name": "지수", "items": {"모니터": 2, "키보드": 1}},
     {"id": 6, "name": "영희", "items": {"키보드": 2, "마우스": 1}},
 ]
+
+print(products.keys())
+for order in orders:
+    for list1 in order["items"].keys():
+        print(list1)
+    print("------")
 
 print("=== 1. 주문별 금액 ===")
 # TODO 1. 주문마다 금액(가격 x 수량의 합)을 구해 출력하세요.
@@ -30,8 +38,14 @@ print("=== 2. 할인 적용 ===")
 # TODO 2. 주문 금액이 100,000원 이상이면 10% 할인한 금액을,
 #         아니면 원래 금액을 출력하세요.
 
-
-print("=== 3. 상품별 주문 수량 ===")
+for order in orders:
+    total_amount = 0
+    for item, quantity in order["items"].items():
+        total_amount += products[item]["price"] * quantity
+    if total_amount >= 100000:
+        discount = total_amount // 10
+        total_amount = total_amount - discount
+    print(f"{order['id']}번 주문: {total_amount}원")
 counts = {}  # 예: {"키보드": 4, ...}
 # TODO 3. 상품별로 주문된 수량을 모두 더해 counts에 저장하고 출력하세요.
 
