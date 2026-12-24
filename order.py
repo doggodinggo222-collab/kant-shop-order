@@ -49,6 +49,14 @@ for order in orders:
 counts = {}  # 예: {"키보드": 4, ...}
 # TODO 3. 상품별로 주문된 수량을 모두 더해 counts에 저장하고 출력하세요.
 
+for order in orders:
+    for item, quantity in order["items"].items():
+        if item not in counts:
+            counts[item] = 0
+        counts[item] += quantity
+
+for item in counts:
+    print(f"{item}: {counts[item]}개")
 
 print("=== 4. 고객별 총 주문액 ===")
 totals = {}  # 예: {"철수": 160000, ...}
