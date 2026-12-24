@@ -19,7 +19,12 @@ orders = [
 
 print("=== 1. 주문별 금액 ===")
 # TODO 1. 주문마다 금액(가격 x 수량의 합)을 구해 출력하세요.
-
+for order in orders:
+    total_amount = 0
+    for item, quantity in order["items"].items():
+        if item in products:
+            total_amount += products[item]["price"] * quantity
+    print(f"주문 ID: {order['id']}, 고객명: {order['name']}, 주문 금액: {total_amount}원")
 
 print("=== 2. 할인 적용 ===")
 # TODO 2. 주문 금액이 100,000원 이상이면 10% 할인한 금액을,
